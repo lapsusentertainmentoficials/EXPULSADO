@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EXPULSADO — UnBUGGIE Studios</title>
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Patrick+Hand&family=Caveat:wght@400;700&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #F0E8D0;
+  --paper-dark: #E0D4B0;
+  --ink: #1C1208;
+  --red: #8B1A1A;
+  --red-bright: #C0281A;
+  --green: #2D5016;
+  --green-mid: #3a6b1e;
+  --gold: #B8860B;
+  --gold-bright: #D4A017;
+  --blue-pen: #1A3A6B;
+  --pencil: #5C4A2A;
+  --dark-overlay: rgba(10,8,4,0.72);
+  --bully-bg: url('https://www.speedrun.com/static/theme/6wy0e08d/background.jpg?v=3f54d9c');
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: #1a1208;
+  color: var(--paper);
+  font-family: 'Patrick Hand', cursive;
+  overflow-x: hidden;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Ccircle cx='10' cy='10' r='3' fill='%23F0E8D0'/%3E%3C/svg%3E") 10 10, crosshair;
+}
+
+/* ═══ GLOBAL BG ═══ */
+.bg-layer {
+  position: fixed;
+  inset: 0;
+  background: var(--bully-bg) center center / cover no-repeat;
+  z-index: -2;
+  filter: saturate(0.7) brightness(0.35);
+}
+
+.bg-vignette {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 30%, transparent 20%, rgba(5,3,1,0.65) 100%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ═══ SCROLLBAR ═══ */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #0d0a05; }
+::-webkit-scrollbar-thumb { background: var(--red); border-radius: 0; }
+
+/* ═══════════════════════════════
+   NAV
+═══════════════════════════════ */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background: rgba(8,6,2,0.92);
+  border-bottom: 3px solid var(--red);
+  padding: 0 4rem;
+  display: flex;
+  align-items: stretch;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.5);
+}
+
+.nav-brand {
+  font-family: 'Permanent Marker', cursive;
+  font-size: 1.7rem;
+  color: var(--gold-bright);
+  padding: 0.9rem 2rem 0.9rem 0;
+  border-right: 2px solid rgba(184,134,11,0.3);
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  letter-spacing: 3px;
+  text-shadow: 0 0 20px rgba(212,160,23,0.4), 3px 3px 0 rgba(139,26,26,0.6);
+  transition: text-shadow 0.2s;
+}
+
+.nav-brand:hover {
+  text-shadow: 0 0 30px rgba(212,160,23,0.7), 3px 3px 0 rgba(139,26,26,0.8);
+}
+
+.nav-tabs {
+  display: flex;
+  list-style: none;
+}
+
+.nav-tabs li a {
+  display: block;
+  padding: 1rem 1.5rem;
+  font-family: 'Caveat', cursive;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: rgba(240,232,208,0.55);
+  text-decoration: none;
+  letter-spacing: 1px;
+  transition: all 0.15s;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -3px;
+  text-transform: uppercase;
+}
+
+.nav-tabs li a:hover {
+  color: var(--gold-bright);
+  border-bottom-color: var(--gold-bright);
+}
+
+.nav-sticker {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+}
+
+.age-sticker {
+  width: 50px; height: 50px;
+  background: var(--red);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-family: 'Permanent Marker', cursive;
+  font-size: 1.3rem;
+  line-height: 1;
+  transform: rotate(8deg);
+  box-shadow: 0 0 12px rgba(192,40,26,0.5);
+  border: 2px solid rgba(255,255,255,0.15);
+}
+
+.age-sticker small {
+  font-size: 0.4rem;
+  font-family: 'Special Elite', cursive;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* ═══════════════════════════════
+   HERO
+═══════════════════════════════ */
+#hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6rem 5rem 5rem;
+  overflow: hidden;
+}
+
+#hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--bully-bg) center 20% / cover no-repeat;
+  filter: saturate(0.6) brightness(0.28);
+  z-index: 0;
+}
+
+#hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(5,3,1,0.3) 0%, rgba(5,3,1,0.0) 40%, rgba(5,3,1,0.6) 100%),
+    radial-gradient(ellipse at 50% 50%, transparent 30%, rgba(5,3,1,0.5) 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 5rem;
+  align-items: center;
+  width: 100%;
+  max-width: 1150px;
+}
+
+/* DOODLES */
+.doodle-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.doodle {
+  position: absolute;
+  font-family: 'Permanent Marker', cursive;
+  color: rgba(240,232,208,0.07);
+  transform-origin: center;
+  user-select: none;
+}
+
+/* TITLE */
+.title-block { position: relative; }
+
+.title-sub {
+  font-family: 'Special Elite', cursive;
+  font-size: 0.85rem;
+  letter-spacing: 6px;
+  color: var(--gold-bright);
+  text-transform: uppercase;
+  opacity: 0;
+  animation: fadeUp 0.7s 0.3s ease forwards;
+  display: block;
+  margin-bottom: 0.8rem;
+  text-shadow: 0 0 15px rgba(212,160,23,0.3);
+}
+
+.title-scrawl {
+  font-family: 'Permanent Marker', cursive;
+  font-size: clamp(4.5rem, 14vw, 11rem);
+  line-height: 0.88;
+  color: var(--paper);
+  letter-spacing: -2px;
+  position: relative;
+  display: inline-block;
+  opacity: 0;
+  animation: inkDrop 1s 0.5s cubic-bezier(0.16,1,0.3,1) forwards;
+  text-shadow:
+    4px 4px 0 rgba(139,26,26,0.8),
+    8px 8px 20px rgba(0,0,0,0.6),
+    0 0 60px rgba(192,40,26,0.15);
+}
+
+.title-scrawl::after {
+  content: '';
+  position: absolute;
+  left: -3%;
+  top: 46%;
+  width: 106%;
+  height: 9px;
+  background: linear-gradient(90deg, var(--red-bright), var(--red), var(--red-bright));
+  transform: rotate(-2deg);
+  opacity: 0;
+  animation: scratchLine 0.5s 1.5s ease forwards;
+  box-shadow: 0 0 12px rgba(192,40,26,0.6), 0 2px 4px rgba(0,0,0,0.4);
+}
+
+@keyframes scratchLine {
+  from { transform: scaleX(0) rotate(-2deg); opacity:0; }
+  to   { transform: scaleX(1) rotate(-2deg); opacity:1; }
+}
+
+@keyframes inkDrop {
+  from { opacity:0; transform: scale(0.93) rotate(-1.5deg); }
+  to   { opacity:1; transform: scale(1) rotate(-1.5deg); }
+}
+
+@keyframes fadeUp {
+  from { opacity:0; transform: translateY(16px); }
+  to   { opacity:1; transform: translateY(0); }
+}
+
+.hero-tagline {
+  font-family: 'Caveat', cursive;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: rgba(240,232,208,0.75);
+  margin-top: 1.5rem;
+  transform: rotate(-1deg);
+  display: inline-block;
+  opacity: 0;
+  animation: fadeUp 0.6s 1.8s ease forwards;
+  border-left: 4px solid var(--red);
+  padding-left: 1rem;
+}
+
+.hero-btns {
+  display: flex;
+  gap: 1.2rem;
+  margin-top: 2.5rem;
+  opacity: 0;
+  animation: fadeUp 0.6s 2s ease forwards;
+  flex-wrap: wrap;
+}
+
+/* SHIELD */
+.shield-wrap {
+  position: relative;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.9s ease forwards;
+  text-align: center;
+}
+
+.shield {
+  width: 210px;
+  filter: drop-shadow(0 8px 24px rgba(0,0,0,0.7)) drop-shadow(0 0 12px rgba(184,134,11,0.2));
+}
+
+.shield-label {
+  font-family: 'Special Elite', cursive;
+  font-size: 0.65rem;
+  letter-spacing: 3px;
+  color: rgba(240,232,208,0.45);
+  text-transform: uppercase;
+  margin-top: 0.8rem;
+  display: block;
+}
+
+.shield-doodle {
+  font-family: 'Caveat', cursive;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--gold);
+  text-align: center;
+  transform: rotate(3deg);
+  margin-top: 0.3rem;
+  display: block;
+  opacity: 0.7;
+}
+
+/* ═══════════════════════════════
+   BUTTONS
+═══════════════════════════════ */
+.btn-chalk {
+  font-family: 'Permanent Marker', cursive;
+  font-size: 1rem;
+  letter-spacing: 1px;
+  padding: 0.9rem 2rem;
+  background: var(--red);
+  color: var(--paper);
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  position: relative;
+  box-shadow: 4px 4px 0 #4a0a0a, 0 0 20px rgba(192,40,26,0.3);
+  transition: all 0.15s;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+}
+
+.btn-chalk:hover {
+  background: var(--red-bright);
+  transform: translate(-2px,-2px);
+  box-shadow: 6px 6px 0 #4a0a0a, 0 0 30px rgba(192,40,26,0.5);
+}
+
+.btn-outline {
+  font-family: 'Permanent Marker', cursive;
+  font-size: 1rem;
+  letter-spacing: 1px;
+  padding: 0.85rem 2rem;
+  background: transparent;
+  color: rgba(240,232,208,0.75);
+  border: 2px solid rgba(240,232,208,0.3);
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.15s;
+}
+
+.btn-outline:hover {
+  border-color: var(--gold-bright);
+  color: var(--gold-bright);
+}
+
+/* ═══════════════════════════════
+   STATS BAR
+═══════════════════════════════ */
+#stats-bar {
+  background: rgba(10,8,2,0.88);
+  border-top: 3px solid var(--gold);
+  border-bottom: 3px solid var(--gold);
+  padding: 1.1rem 4rem;
+  display: flex;
+  gap: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 10;
+  backdrop-filter: blur(10px);
+  flex-wrap: wrap;
+}
+
+.stat-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.stat-pill .num {
+  font-family: 'Permanent Marker', cursive;
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--gold-bright);
+  text-shadow: 0 0 15px rgba(212,160,23,0.4);
+}
+
+.stat-pill .lbl {
+  font-family: 'Caveat', cursive;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  color: rgba(240,232,208,0.55);
+  text-transform: uppercase;
+}
+
+.stat-dot {
+  width: 5px; height: 5px;
+  background: var(--red-bright);
+  border-radius: 50%;
+  box-shadow: 0 0 6px rgba(192,40,26,0.5);
+}
+
+/* ═══════════════════════════════
+   SECTIONS — SHARED
+═══════════════════════════════ */
+.section-panel {
+  position: relative;
+  overflow: hidden;
+}
+
+.section-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--bully-bg) center center / cover no-repeat;
+  filter: saturate(0.5) brightness(0.18);
+  z-index: 0;
+}
+
+.section-panel-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 6rem 5rem;
+}
+
+/* top/bottom rule lines */
+.section-panel::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, var(--red) 20%, var(--red) 80%, transparent);
+  z-index: 3;
+}
+
+/* TAGS & TITLES */
+.hw-tag {
+  font-family: 'Caveat', cursive;
+  font-size: 0.85rem;
+  color: var(--gold);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 0.6rem;
+  display: block;
+  opacity: 0.8;
+}
+
+.hw-title {
+  font-family: 'Permanent Marker', cursive;
+  font-size: clamp(2.8rem, 6vw, 5.5rem);
+  color: var(--paper);
+  line-height: 0.92;
+  display: inline-block;
+  margin-bottom: 2.5rem;
+  text-shadow: 4px 4px 0 rgba(139,26,26,0.7), 0 0 40px rgba(0,0,0,0.5);
+  transform: rotate(-0.8deg);
+}
+
+/* ═══ ABOUT ═══ */
+#about-inner {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 5rem;
+  align-items: start;
+}
+
+.about-copy p {
+  font-family: 'Patrick Hand', cursive;
+  font-size: 1.05rem;
+  line-height: 1.95;
+  color: rgba(240,232,208,0.72);
+  margin-bottom: 1.4rem;
+}
+
+.highlight {
+  background: linear-gradient(120deg, rgba(192,40,26,0.35) 0%, rgba(192,40,26,0.35) 100%);
+  padding: 0 4px;
+  border-radius: 2px;
+  color: var(--paper);
+}
+
+.highlight-green {
+  background: linear-gradient(120deg, rgba(58,107,30,0.4) 0%, rgba(58,107,30,0.4) 100%);
+  padding: 0 4px;
+  border-radius: 2px;
+}
+
+.sticky-note {
+  background: rgba(255,244,160,0.1);
+  border: 1px solid rgba(255,244,160,0.25);
+  border-left: 4px solid var(--gold-bright);
+  padding: 1.2rem 1.5rem;
+  margin-top: 2rem;
+  position: relative;
+}
+
+.sticky-note p {
+  font-family: 'Caveat', cursive !important;
+  font-size: 1.1rem !important;
+  font-weight: 700;
+  color: rgba(212,160,23,0.9) !important;
+  line-height: 1.5 !important;
+}
+
+/* Report card */
+.report-card {
+  border: 2px solid rgba(240,232,208,0.15);
+  background: rgba(10,8,4,0.6);
+  backdrop-filter: blur(8px);
+}
+
+.report-card-header {
+  background: rgba(139,26,26,0.8);
+  color: var(--paper);
+  padding: 0.7rem 1.2rem;
+  font-family: 'Special Elite', cursive;
+  font-size: 0.75rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  display: flex;
+  justify-content: space-between;
+}
+
+.report-card-body { padding: 1.2rem 1.5rem; }
+
+.report-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid rgba(240,232,208,0.08);
+  font-family: 'Caveat', cursive;
+  font-size: 1.05rem;
+  color: rgba(240,232,208,0.7);
+}
+
+.report-row:last-child { border-bottom: none; }
+
+.report-row .grade {
+  font-family: 'Permanent Marker', cursive;
+  font-size: 1.6rem;
+  color: var(--red-bright);
+  text-shadow: 0 0 10px rgba(192,40,26,0.4);
+}
+
+.report-row .grade.a {
+  color: #5db83a;
+  text-shadow: 0 0 10px rgba(93,184,58,0.3);
+}
+
+.report-stamp {
+  position: absolute;
+  bottom: 1rem; right: 1rem;
+  font-family: 'Permanent Marker', cursive;
+  font-size: 1.3rem;
+  color: var(--red-bright);
+  border: 3px solid var(--red-bright);
+  padding: 0.3rem 0.6rem;
+  transform: rotate(-8deg);
+  opacity: 0.6;
+  box-shadow: 0 0 10px rgba(192,40,26,0.3);
+}
+
+/* PAGE NUMBER */
+.page-number {
+  font-family: 'Caveat', cursive;
+  font-size: 0.85rem;
+  color: rgba(240,232,208,0.2);
+  text-align: right;
+  margin-top: 3rem;
+}
+
+/* ═══ FEATURES ═══ */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+.feat-card {
+  background: rgba(10,8,4,0.65);
+  border: 1px solid rgba(240,232,208,0.1);
+  border-top: 3px solid var(--red);
+  padding: 2rem 1.5rem;
+  position: relative;
+  transition: all 0.2s;
+  backdrop-filter: blur(6px);
+}
+
+.feat-card:hover {
+  border-top-color: var(--gold-bright);
+  transform: translateY(-4px);
+  background: rgba(20,14,6,0.75);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+}
+
+.feat-num {
+  font-family: 'Permanent Marker', cursive;
+  font-size: 2.5rem;
+  color: rgba(184,134,11,0.15);
+  line-height: 1;
+  margin-bottom: 0.4rem;
+}
+
+.feat-card h3 {
+  font-family: 'Permanent Marker', cursive;
+  font-size: 1.2rem;
+  color: var(--paper);
+  margin-bottom: 0.8rem;
+  display: block;
+  text-shadow: 2px 2px 0 rgba(0,0,0,0.4);
+}
+
+.feat-card p {
+  font-family: 'Patrick Hand', cursive;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: rgba(240,232,208,0.55);
+}
+
+.feat-underline {
+  height: 2px;
+  background: linear-gradient(90deg, var(--red), transparent);
+  width: 50px;
+  margin: 0.7rem 0;
+}
+
+/* ═══ STORY — BLACKBOARD ═══ */
+#story-wrap {
+  background: #0d1a0d;
+  position: relative;
+  overflow: hidden;
+  border-top: 4px solid rgba(45,80,22,0.5);
+  border-bottom: 4px solid rgba(45,80,22,0.5);
+}
+
+#story-wrap::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(255,255,255,0.012) 3px, rgba(255,255,255,0.012) 4px),
+    repeating-linear-gradient(90deg, transparent, transparent 3px, rgba(255,255,255,0.007) 3px, rgba(255,255,255,0.007) 4px);
+  pointer-events: none;
+}
+
+/* faint bully bg on board too */
+#story-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--bully-bg) center / cover no-repeat;
+  filter: saturate(0.3) brightness(0.12) hue-rotate(80deg);
+  z-index: 0;
+  mix-blend-mode: luminosity;
+}
+
+#story-inner {
+  position: relative;
+  z-index: 2;
+  padding: 6rem 5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+}
+
+.chalk-tag {
+  font-family: 'Caveat', cursive;
+  font-size: 0.85rem;
+  letter-spacing: 4px;
+  color: rgba(180,220,160,0.5);
+  text-transform: uppercase;
+  margin-bottom: 0.8rem;
+  display: block;
+}
+
+.chalk-title {
+  font-family: 'Permanent Marker', cursive;
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  color: rgba(240,236,220,0.92);
+  line-height: 0.95;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.6), 0 0 30px rgba(255,255,255,0.05);
+  margin-bottom: 2rem;
+}
+
+.chalk-text p {
+  font-family: 'Caveat', cursive;
+  font-size: 1.15rem;
+  line-height: 1.9;
+  color: rgba(240,236,220,0.65);
+  margin-bottom: 1.2rem;
+}
+
+.chalk-board-art {
+  background: rgba(255,255,255,0.03);
+  border: 2px solid rgba(255,255,255,0.1);
+  padding: 3rem 2.5rem;
+  text-align: center;
+  box-shadow: inset 0 0 40px rgba(0,0,0,0.3);
+}
+
+.chalk-hour {
+  font-family: 'Permanent Marker', cursive;
+  font-size: 7rem;
+  color: rgba(240,236,220,0.88);
+  line-height: 1;
+  text-shadow: 0 0 30px rgba(255,255,255,0.08);
+}
+
+.chalk-hour-label {
+  font-family: 'Caveat', cursive;
+  font-size: 1rem;
+  color: rgba(240,236,220,0.4);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  display: block;
+  margin-top: 0.3rem;
+}
+
+.chalk-divider {
+  border: none;
+  border-top: 2px dashed rgba(255,255,255,0.1);
+  margin: 2rem 0;
+}
+
+.chalk-list { list-style: none; text-align: left; }
+
+.chalk-list li {
+  font-family: 'Caveat', cursive;
+  font-size: 1.05rem;
+  color: rgba(240,236,220,0.65);
+  padding: 0.5rem 0 0.5rem 1.8rem;
+  position: relative;
+  border-bottom: 1px dashed rgba(255,255,255,0.06);
+}
+
+.chalk-list li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: rgba(180,220,160,0.5);
+}
+
+/* ═══ COMMUNITY — BULLETIN ═══ */
+#community-wrap {
+  background: #3d2a08;
+  position: relative;
+  overflow: hidden;
+}
+
+#community-wrap::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--bully-bg) center / cover no-repeat;
+  filter: saturate(0.4) brightness(0.22);
+  z-index: 0;
+}
+
+/* cork grain */
+#community-wrap .cork-grain {
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.2'/%3E%3C/svg%3E");
+  z-index: 1;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+}
+
+/* wood border */
+#community-wrap .wood-frame {
+  position: absolute;
+  inset: 0;
+  border: 18px solid rgba(60,35,5,0.9);
+  box-shadow: inset 0 0 40px rgba(0,0,0,0.5), inset 0 0 4px rgba(184,134,11,0.2);
+  z-index: 2;
+  pointer-events: none;
+}
+
+#community-inner {
+  position: relative;
+  z-index: 5;
+  padding: 5rem 6rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.pinned-paper {
+  background: var(--paper);
+  color: var(--ink);
+  padding: 2.5rem 3rem;
+  position: relative;
+  box-shadow: 5px 8px 20px rgba(0,0,0,0.5), 0 0 0 1px rgba(0,0,0,0.1);
+  max-width: 680px;
+  width: 100%;
+  transform: rotate(-1deg);
+}
+
+.pin {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 18px; height: 18px;
+  background: radial-gradient(circle at 35% 30%, #ff6060, #cc0000);
+  border-radius: 50%;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.5), inset 0 1px 2px rgba(255,255,255,0.3);
+  z-index: 3;
+}
+
+.pin-2 { left: 25%; }
+.pin-3 { left: 75%; }
+
+.pinned-paper h2 {
+  font-family: 'Permanent Marker', cursive;
+  font-size: clamp(1.8rem, 4vw, 3.5rem);
+  color: var(--ink);
+  text-align: center;
+  margin-bottom: 0.3rem;
+  line-height: 1;
+}
+
+.pinned-paper .big-number {
+  font-family: 'Permanent Marker', cursive;
+  font-size: clamp(4rem, 11vw, 7.5rem);
+  color: var(--red);
+  text-align: center;
+  line-height: 1;
+  text-shadow: 4px 4px 0 rgba(139,26,26,0.2);
+  display: block;
+}
+
+.pinned-paper p {
+  font-family: 'Caveat', cursive;
+  font-size: 1.2rem;
+  text-align: center;
+  color: var(--pencil);
+  margin-top: 0.5rem;
+}
+
+.bulletin-row {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.bulletin-card {
+  background: #FFFDE0;
+  color: var(--ink);
+  padding: 1.5rem 2rem;
+  box-shadow: 3px 5px 12px rgba(0,0,0,0.4);
+  position: relative;
+  min-width: 155px;
+  text-align: center;
+  transform: rotate(var(--rot, 1deg));
+}
+
+.bulletin-card .pin { left: 50%; }
+
+.bulletin-card .b-num {
+  font-family: 'Permanent Marker', cursive;
+  font-size: 2.6rem;
+  color: var(--green);
+  line-height: 1;
+}
+
+.bulletin-card .b-lbl {
+  font-family: 'Caveat', cursive;
+  font-size: 0.85rem;
+  color: var(--pencil);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 0.3rem;
+}
+
+/* ═══ FOOTER ═══ */
+#footer-wrap {
+  background: rgba(8,6,2,0.97);
+  border-top: 4px solid var(--gold);
+  position: relative;
+  overflow: hidden;
+}
+
+#footer-wrap::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--bully-bg) center / cover no-repeat;
+  filter: saturate(0.4) brightness(0.12);
+  z-index: 0;
+}
+
+#footer-inner {
+  position: relative;
+  z-index: 2;
+  padding: 5rem 4rem;
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.studio-crest-text {
+  font-family: 'Special Elite', cursive;
+  font-size: 0.65rem;
+  letter-spacing: 6px;
+  color: rgba(240,232,208,0.3);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.studio-name {
+  font-family: 'Permanent Marker', cursive;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  color: var(--paper);
+  text-shadow: 4px 4px 0 rgba(0,0,0,0.5), 0 0 40px rgba(212,160,23,0.1);
+  margin-bottom: 0.3rem;
+  display: block;
+}
+
+.studio-name span { color: var(--gold-bright); }
+
+.studio-desc {
+  font-family: 'Caveat', cursive;
+  font-size: 1.15rem;
+  color: rgba(240,232,208,0.5);
+  line-height: 1.9;
+  max-width: 580px;
+  margin: 1.5rem auto 3rem;
+}
+
+.footer-legal {
+  font-family: 'Special Elite', cursive;
+  font-size: 0.6rem;
+  letter-spacing: 2px;
+  color: rgba(240,232,208,0.18);
+  text-transform: uppercase;
+  line-height: 2.5;
+  border-top: 1px solid rgba(240,232,208,0.08);
+  padding-top: 2rem;
+  margin-top: 2rem;
+}
+
+/* ═══ REVEAL ═══ */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ═══ RESPONSIVE ═══ */
+@media (max-width: 900px) {
+  .hero-content, #about-inner, #story-inner { grid-template-columns: 1fr; }
+  .features-grid { grid-template-columns: 1fr 1fr; }
+  nav { padding: 0 1.5rem; }
+  .section-panel-inner, #story-inner, #community-inner, #footer-inner { padding: 4rem 1.5rem; }
+  #hero { padding: 5rem 1.5rem 4rem; }
+  .shield { width: 160px; }
+}
+
+@media (max-width: 600px) {
+  .features-grid { grid-template-columns: 1fr; }
+  .nav-tabs { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- BG LAYERS -->
+<div class="bg-layer"></div>
+<div class="bg-vignette"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand">EXPULSADO</a>
+  <ul class="nav-tabs">
+    <li><a href="#about-wrap">Historia</a></li>
+    <li><a href="#features-wrap">Gameplay</a></li>
+    <li><a href="#story-wrap">Narrativa</a></li>
+    <li><a href="#community-wrap">Comunidad</a></li>
+    <li><a href="#footer-wrap">Estudio</a></li>
+  </ul>
+  <div class="nav-sticker">
+    <div class="age-sticker">M<small>MATURE</small></div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="doodle-bg">
+    <div class="doodle" style="font-size:8rem;top:5%;right:5%;transform:rotate(12deg);opacity:0.05">★</div>
+    <div class="doodle" style="font-size:3rem;top:15%;left:10%;transform:rotate(-8deg)">♠</div>
+    <div class="doodle" style="font-size:2rem;bottom:20%;right:15%;transform:rotate(5deg)">✦</div>
+    <div class="doodle" style="font-size:1.5rem;bottom:30%;left:15%;transform:rotate(-12deg)">★ ★ ★</div>
+    <div class="doodle" style="font-size:4rem;top:60%;right:8%;transform:rotate(20deg)">⚡</div>
+    <div class="doodle" style="font-family:'Caveat',cursive;font-size:1rem;bottom:15%;left:20%;transform:rotate(-3deg);color:rgba(240,232,208,0.07)">No rules here...</div>
+    <div class="doodle" style="font-family:'Caveat',cursive;font-size:0.9rem;top:40%;right:5%;transform:rotate(8deg);color:rgba(240,232,208,0.06)">SEC. TEC</div>
+    <div class="doodle" style="font-family:'Caveat',cursive;font-size:1.1rem;top:10%;right:25%;transform:rotate(-6deg);color:rgba(240,232,208,0.06)">class of 2026</div>
+  </div>
+
+  <div class="hero-content">
+    <div class="title-block">
+      <span class="title-sub">UnBUGGIE Studios Presenta</span>
+      <div class="title-scrawl">EXPULSADO</div>
+      <span class="hero-tagline">"El mundo tiene sus reglas. Rompe todas."</span>
+      <div class="hero-btns">
+        <a href="https://www.roblox.com/es/games/103738643541651/EXPULSADO" target="_blank" class="btn-chalk">🎮 $1,000 ROBUX</a>
+        <a href="#story-wrap" class="btn-outline">Leer Historia</a>
+      </div>
+    </div>
+
+    <div class="shield-wrap">
+      <svg class="shield" viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 20 L180 20 L180 160 Q100 240 20 160 Z" fill="#2D5016" stroke="#B8860B" stroke-width="4"/>
+        <path d="M32 32 L168 32 L168 155 Q100 225 32 155 Z" fill="none" stroke="#B8860B" stroke-width="2" stroke-dasharray="4,2"/>
+        <rect x="20" y="10" width="160" height="28" rx="3" fill="#8B1A1A" stroke="#B8860B" stroke-width="2"/>
+        <text x="100" y="29" text-anchor="middle" font-family="Permanent Marker, cursive" font-size="12" fill="#F0E8D0" letter-spacing="3">SEC. TEC</text>
+        <line x1="100" y1="44" x2="100" y2="150" stroke="#B8860B" stroke-width="1.5" opacity="0.5"/>
+        <line x1="32" y1="97" x2="168" y2="97" stroke="#B8860B" stroke-width="1.5" opacity="0.5"/>
+        <text x="66" y="85" text-anchor="middle" font-size="28" fill="rgba(240,232,208,0.8)">📚</text>
+        <text x="134" y="85" text-anchor="middle" font-size="26" fill="rgba(240,232,208,0.8)">✊</text>
+        <text x="66" y="140" text-anchor="middle" font-size="26" fill="rgba(240,232,208,0.8)">🔥</text>
+        <text x="134" y="140" text-anchor="middle" font-size="26" fill="rgba(240,232,208,0.8)">💀</text>
+        <path d="M35 175 Q100 195 165 175 L160 190 Q100 210 40 190 Z" fill="#8B1A1A" stroke="#B8860B" stroke-width="1.5"/>
+        <text x="100" y="188" text-anchor="middle" font-family="Special Elite, cursive" font-size="9" fill="#F0E8D0" letter-spacing="2">CAOS • HONOR • CAOS</text>
+      </svg>
+      <div class="shield-label">SECUNDARIA TECNICA</div>
+      <span class="shield-doodle">General mariano escobedo</span>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div id="stats-bar">
+  <div class="stat-pill">
+    <span class="num">21,000+</span>
+    <span class="lbl">Jugadores</span>
+  </div>
+  <div class="stat-dot"></div>
+  <div class="stat-pill">
+    <span class="num">1H</span>
+    <span class="lbl">de Historia</span>
+  </div>
+  <div class="stat-dot"></div>
+  <div class="stat-pill">
+    <span class="num">100%</span>
+    <span class="lbl">Caos Garantizado</span>
+  </div>
+  <div class="stat-dot"></div>
+  <div class="stat-pill">
+    <span class="num">∞</span>
+    <span class="lbl">Problemas</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div id="about-wrap" class="section-panel">
+  <div class="section-panel-inner">
+    <div id="about-inner">
+      <div class="about-copy reveal">
+        <span class="hw-tag">// Sobre el juego</span>
+        <h2 class="hw-title">DOMINA<br>LA SECUNDARIA</h2>
+        <p>
+          Bienvenido a <span class="highlight">Secundaria Tecnica General Mariano Escobedo Num 1</span>, donde los matones mandan, los profesores no tienen control y cada día es una guerra de supervivencia. Tú eres el nuevo chico en la escuela más caótica del mundo.
+        </p>
+        <p>
+          Hecho con <span class="highlight-green">obsesión absoluta</span> por UnBUGGIE Studios, Expulsado es una experiencia que mezcla nostalgia escolar con acción sin filtros. Pandillas, misiones, secretos y la mejor hora de historia que vas a jugar.
+        </p>
+        <div class="sticky-note">
+          <p>⚠️ "21,000 personas ya sobrevivieron SEC. TEC. ¿Tú puedes?" — UnBUGGIE Studios</p>
+        </div>
+      </div>
+
+      <div class="reveal" style="position:relative;">
+        <div class="report-card">
+          <div class="report-card-header">
+            <span>Boletín de Calificaciones</span>
+            <span>Temporada 2024</span>
+          </div>
+          <div class="report-card-body">
+            <div class="report-row">
+              <span>Jugadores totales</span>
+              <span class="grade a">21K+</span>
+            </div>
+            <div class="report-row">
+              <span>Duración historia</span>
+              <span class="grade a">1 HORA</span>
+            </div>
+            <div class="report-row">
+              <span>Mundo abierto</span>
+              <span class="grade a">✓ SÍ</span>
+            </div>
+            <div class="report-row">
+              <span>Microtransacciones</span>
+              <span class="grade" style="color:#5db83a;text-shadow:0 0 10px rgba(93,184,58,0.3)">JAMÁS</span>
+            </div>
+            <div class="report-row">
+              <span>Nivel de caos</span>
+              <span class="grade">S+</span>
+            </div>
+          </div>
+          <div class="report-stamp">APROBADO</div>
+        </div>
+      </div>
+    </div>
+    <div class="page-number">— pág. 1 —</div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<div id="features-wrap" class="section-panel">
+  <div class="section-panel-inner">
+    <div class="reveal">
+      <span class="hw-tag">// Lo que te espera</span>
+      <h2 class="hw-title">MECÁNICAS<br>DEL CAOS</h2>
+    </div>
+    <div class="features-grid">
+      <div class="feat-card reveal">
+        <div class="feat-num">01</div>
+        <div class="feat-underline"></div>
+        <h3>Combate Callejero</h3>
+        <p>Pelea con todo: puños, objetos encontrados, y los movimientos que aprendes en el patio. Sin censuras, con consecuencias reales.</p>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-num">02</div>
+        <div class="feat-underline"></div>
+        <h3>Mundo Abierto</h3>
+        <p>Explora la secundaria libremente. Cada rincón tiene secretos, personajes y misiones que no aparecen en ningún mapa oficial.</p>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-num">03</div>
+        <div class="feat-underline"></div>
+        <h3>Pandillas y Facciones</h3>
+        <p>Nerds, matones, deportistas, prep boys... cada grupo tiene sus reglas. Con quién te alías define cómo termina todo.</p>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-num">04</div>
+        <div class="feat-underline"></div>
+        <h3>Historia en 1 Hora</h3>
+        <p>Narrativa densa, sin relleno. Una hora tan cargada que la vas a replayar solo para ver qué te perdiste la primera vez.</p>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-num">05</div>
+        <div class="feat-underline"></div>
+        <h3>Sistema de Reputación</h3>
+        <p>Lo que haces importa. Tu fama en la escuela cambia cómo reacciona cada NPC, cada pandilla, cada profesor.</p>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-num">06</div>
+        <div class="feat-underline"></div>
+        <h3>Soundtrack Original</h3>
+        <p>Música diseñada para cada situación. Del pasillo tranquilo al caos absoluto del patio, la banda sonora siempre lo sabe.</p>
+      </div>
+    </div>
+    <div class="page-number">— pág. 2 —</div>
+  </div>
+</div>
+
+<!-- STORY — BLACKBOARD -->
+<div id="story-wrap">
+  <div id="story-inner">
+    <div class="chalk-text reveal">
+      <span class="chalk-tag">// La historia</span>
+      <h2 class="chalk-title">UNA HORA.<br>TODO EL<br>CAOS.</h2>
+      <p>Llegaste nuevo a la secundaria. Sin amigos, sin reglas que conocer, sin idea de lo que te espera. En una hora descubres quién manda, por qué, y si vas a hacer algo al respecto.</p>
+      <p>Sin tutoriales interminables. Sin manos tomadas. Solo la escuela, tus decisiones y las consecuencias de cada una.</p>
+      <a href="https://www.roblox.com/es/games/103738643541651/EXPULSADO" target="_blank" class="btn-chalk" style="margin-top:1.5rem;">🎮 $1,000 ROBUX</a>
+    </div>
+    <div class="chalk-board-art reveal">
+      <div class="chalk-hour">1H</div>
+      <span class="chalk-hour-label">de historia principal</span>
+      <hr class="chalk-divider">
+      <ul class="chalk-list">
+        <li>Acto I — El primer día (y ya hay problemas)</li>
+        <li>Acto II — Alianzas que cuestan caro</li>
+        <li>Acto III — El punto de no retorno</li>
+        <li>Final — Tú decides el legado</li>
+        <li>Secretos — Búscalos si te atreves</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- COMMUNITY — BULLETIN BOARD -->
+<div id="community-wrap">
+  <div class="cork-grain"></div>
+  <div class="wood-frame"></div>
+  <div id="community-inner">
+    <div class="pinned-paper reveal">
+      <div class="pin pin-2"></div>
+      <div class="pin pin-3"></div>
+      <h2>Ya jugaron</h2>
+      <span class="big-number">21,000+</span>
+      <p>jugadores y el número sigue subiendo sin parar</p>
+    </div>
+
+    <div class="bulletin-row">
+      <div class="bulletin-card reveal" style="--rot: -2deg;">
+        <div class="pin"></div>
+        <div class="b-num">1H</div>
+        <div class="b-lbl">Historia pura</div>
+      </div>
+      <div class="bulletin-card reveal" style="--rot: 1.5deg; margin-top: 1rem;">
+        <div class="pin"></div>
+        <div class="b-num">0$</div>
+        <div class="b-lbl">Microtransacciones</div>
+      </div>
+      <div class="bulletin-card reveal" style="--rot: -1deg;">
+        <div class="pin"></div>
+        <div class="b-num">∞</div>
+        <div class="b-lbl">Replayability</div>
+      </div>
+    </div>
+
+    <a href="https://www.roblox.com/es/games/103738643541651/EXPULSADO" target="_blank" class="btn-chalk" style="font-size:1.2rem; padding:1.1rem 3rem;">🎮 $1,000 ROBUX — JUGAR AHORA</a>
+  </div>
+</div>
+
+<!-- STUDIO FOOTER -->
+<div id="footer-wrap">
+  <div id="footer-inner">
+    <span class="studio-crest-text">Desarrollado por</span>
+    <span class="studio-name reveal">UnBUGGIE <span>Studios</span></span>
+    <p class="studio-desc reveal">
+      Somos el estudio independiente detrás de Expulsado. Hacemos juegos con rabia, con amor y sin compromisos. Cada pixel fue una decisión. Cada mecánica, una pelea ganada. Esto es solo el comienzo.
+    </p>
+    <div class="reveal" style="display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;">
+      <a href="https://www.roblox.com/es/games/103738643541651/EXPULSADO" target="_blank" class="btn-chalk">🎮 $1,000 ROBUX</a>
+      <a href="#" class="btn-outline">Seguir el Estudio</a>
+    </div>
+    <div class="footer-legal">
+      © 2024 UnBUGGIE Studios · Todos los derechos reservados · Expulsado es una obra de ficción<br>
+      Cualquier semejanza con instituciones educativas reales es, tristemente, una coincidencia
+    </div>
+  </div>
+</div>
+
+<script>
+// NAV SCROLL
+const nav = document.querySelector('nav');
+window.addEventListener('scroll', () => {
+  nav.style.borderBottomColor = window.scrollY > 60
+    ? 'rgba(139,26,26,0.9)'
+    : 'var(--red)';
+});
+
+// REVEAL
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// PARALLAX HERO
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  const hero = document.getElementById('hero');
+  if (y < window.innerHeight) {
+    hero.style.transform = `translateY(${y * 0.12}px)`;
+  }
+});
+</script>
+</body>
+</html>
